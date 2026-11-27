@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Employee Attendance Management System">
+  <title>AttendEase | Employee Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="AttendEase home">
+        <span class="brand-mark">A</span><span>Attend<span class="brand-light">Ease</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard</button>
+        <button class="nav-link" data-view="employees"><span class="nav-icon">♙</span> Employees</button>
+        <button class="nav-link" data-view="attendance"><span class="nav-icon">✓</span> Attendance</button>
+        <button class="nav-link" data-view="reports"><span class="nav-icon">▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Keep your team records up to date with AttendEase.</p>
+        </div>
+        <div class="profile">
+          <div class="avatar admin-avatar">AD</div>
+          <div><strong>Administrator</strong><small>Workspace admin</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">Dashboard</strong></div>
+        <div class="topbar-right">
+          <span class="today-label" id="topDate"></span>
+          <div class="avatar admin-avatar">AD</div>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="page-heading">
+          <div><p class="eyebrow">OVERVIEW</p><h1>Good day, Admin <span class="wave">✦</span></h1><p class="muted">Here’s what’s happening with your team today.</p></div>
+          <button class="primary-btn" data-go="attendance">＋ Mark attendance</button>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total employees</span><span class="stat-icon purple">♙</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-foot">Registered team members</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Present today</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="presentCount">0</div><div class="stat-foot"><span class="dot green-dot"></span> Marked present</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Absent today</span><span class="stat-icon orange">–</span></div><div class="stat-number" id="absentCount">0</div><div class="stat-foot"><span class="dot orange-dot"></span> Marked absent</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Not marked</span><span class="stat-icon blue">◷</span></div><div class="stat-number" id="notMarkedCount">0</div><div class="stat-foot">Awaiting attendance</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel attendance-panel">
+            <div class="panel-heading"><div><h2>Today’s attendance</h2><p class="muted">A quick look at your team</p></div><button class="text-btn" data-go="attendance">View all <span>→</span></button></div>
+            <div class="progress-wrap"><div class="progress-meta"><span>Attendance overview</span><strong id="attendancePercent">0%</strong></div><div class="progress-track"><div class="progress-fill" id="attendanceProgress"></div></div><div class="legend"><span><i class="legend-dot present"></i>Present</span><span><i class="legend-dot absent"></i>Absent</span><span><i class="legend-dot pending"></i>Not marked</span></div></div>
+            <div class="mini-list" id="recentAttendance"></div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p class="muted">Manage your workspace</p></div></div>
+            <button class="quick-action" data-go="employees"><span class="quick-icon lavender">＋</span><span><strong>Add employee</strong><small>Create a new employee profile</small></span><b>→</b></button>
+            <button class="quick-action" data-go="attendance"><span class="quick-icon mint">✓</span><span><strong>Take attendance</strong><small>Update today’s attendance</small></span><b>→</b></button>
+            <button class="quick-action" data-go="reports"><span class="quick-icon peach">▤</span><span><strong>View reports</strong><small>Check monthly summaries</small></span><b>→</b></button>
+            <div class="tip-box"><span>✦</span><p><strong>Helpful tip</strong><br>Mark attendance daily to keep your monthly reports accurate.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="employeesView">
+        <div class="page-heading"><div><p class="eyebrow">TEAM DIRECTORY</p><h1>Employees</h1><p class="muted">Manage your people and their information.</p></div><button class="primary-btn" id="addEmployeeBtn">＋ Add employee</button></div>
+        <section class="panel table-panel">
+          <div class="table-toolbar"><div><h2>All employees</h2><p class="muted" id="employeeSubtext">Your team directory</p></div><div class="search-box"><span>⌕</span><input id="employeeSearch" type="search" placeholder="Search employees..."></div></div>
+          <div class="table-scroll"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>ROLE</th><th>EMAIL</th><th>ACTIONS</th></tr></thead><tbody id="employeeTable"></tbody></table></div>
+          <div class="empty-state hidden" id="employeeEmpty">No employees found. Add an employee to get started.</div>
+        </section>
+      </section>
+
+      <section class="view" id="attendanceView">
+        <div class="page-heading"><div><p class="eyebrow">DAILY TRACKING</p><h1>Attendance</h1><p class="muted">Record and update employee attendance.</p></div><div class="date-control"><label for="attendanceDate">Attendance date</label><input type="date" id="attendanceDate"></div></div>
+        <section class="panel table-panel">
+          <div class="table-toolbar"><div><h2>Attendance register</h2><p class="muted">Choose Present or Absent for each employee.</p></div><div class="search-box"><span>⌕</span><input id="attendanceSearch" type="search" placeholder="Search employees..."></div></div>
+          <div class="table-scroll"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>STATUS</th><th>MARK ATTENDANCE</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+          <div class="empty-state hidden" id="attendanceEmpty">No employees found.</div>
+        </section>
+      </section>
+
+      <section class="view" id="reportsView">
+        <div class="page-heading"><div><p class="eyebrow">INSIGHTS & ANALYTICS</p><h1>Attendance reports</h1><p class="muted">Review monthly attendance performance.</p></div><div class="report-controls"><input type="month" id="reportMonth"><button class="secondary-btn" id="exportBtn">↓ Export CSV</button></div></div>
+        <div class="stats-grid report-stats">
+          <article class="stat-card"><div class="stat-top"><span>Attendance days</span><span class="stat-icon purple">▦</span></div><div class="stat-number" id="reportMarked">0</div><div class="stat-foot">Total marked records</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Present records</span><span class="stat-icon green">✓</span></div><div class="stat-number" id="reportPresent">0</div><div class="stat-foot">For selected month</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Absent records</span><span class="stat-icon orange">–</span></div><div class="stat-number" id="reportAbsent">0</div><div class="stat-foot">For selected month</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Overall rate</span><span class="stat-icon blue">％</span></div><div class="stat-number" id="reportRate">0%</div><div class="stat-foot">Present / marked records</div></article>
+        </div>
+        <section class="panel table-panel"><div class="table-toolbar"><div><h2>Employee monthly summary</h2><p class="muted">Attendance totals for each employee.</p></div></div><div class="table-scroll"><table><thead><tr><th>EMPLOYEE</th><th>DEPARTMENT</th><th>PRESENT</th><th>ABSENT</th><th>MARKED DAYS</th><th>ATTENDANCE RATE</th></tr></thead><tbody id="reportTable"></tbody></table></div><div class="empty-state hidden" id="reportEmpty">No report data for this month yet.</div></section>
+      </section>
+      <footer class="footer">© <span id="year"></span> AttendEase · Employee Attendance Management System</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="employeeModal">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">EMPLOYEE DETAILS</p><h2 id="modalTitle">Add employee</h2></div><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+      <form id="employeeForm">
+        <label>Employee ID <input name="id" id="employeeId" placeholder="e.g. EMP005" required></label>
+        <label>Full name <input name="name" id="employeeName" placeholder="Enter full name" required></label>
+        <label>Department <input name="department" id="employeeDepartment" placeholder="e.g. Engineering" required></label>
+        <label>Job role <input name="role" id="employeeRole" placeholder="e.g. Software Developer"></label>
+        <label>Email address <input name="email" id="employeeEmail" type="email" placeholder="name@example.com"></label>
+        <p class="form-error" id="formError"></p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancel</button><button type="submit" class="primary-btn" id="saveEmployeeBtn">Save employee</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
